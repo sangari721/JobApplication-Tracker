@@ -1,0 +1,314 @@
+
+body {
+    background-color: rgb(204, 213, 216);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+.container {
+    background-color: rgb(10, 30, 54);
+    color: whitesmoke;
+    font-size: 24px; 
+    padding: 10px ;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+
+.container p {
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.right-header {
+    display: flex;
+    align-items: center;
+}
+.profile {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+.profile-name {
+    margin-left: 10px;
+    font-weight: 600;
+    font-size: 24px;
+}
+.profile-img{
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-right: 10px; 
+    object-fit: cover; 
+
+}
+
+.main-card {
+    display: flex;          
+    align-items: center;    
+    gap: 10px;              
+    padding: 10px;  
+}
+
+.selstatus {
+    padding: 12px;
+    border-radius: 15px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* Search bar with icon */
+.search-wrapper {
+    position: relative;
+    flex: 1;  
+}
+
+.search-wrapper i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #161515;
+}
+
+.search-bar {
+    width: 80%;
+    padding: 10px 14px 10px 45px;
+    border-radius: 15px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.add-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Space between icon and text */
+    padding: 8px 15px;
+    background-color: #2a6fdb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.add-btn:hover {
+    background-color: #1f5cc0;
+}
+
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: none;          /* ✅ HIDDEN */
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* Card */
+.modal-card {
+    background: #fff;
+    padding: 20px;
+    width: 320px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.modal-card h3 {
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.modal-card input,
+.modal-card select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Buttons */
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.btn-save {
+    background: #2a6fdb;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-cancel {
+    background: #ccc;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+  
+
+.job-table {
+    width: 80%;
+    border-collapse: collapse;   /* IMPORTANT */
+    margin: 20px;
+    background-color: #ffffff;
+    font-size: 14px;
+}
+
+/* Table border */
+.job-table,
+.job-table th,
+.job-table td {
+    border: 1px solid #cfd8dc;
+}
+
+/* Header */
+.job-table thead th {
+    background-color: #0a1e36;
+    color: #ffffff;
+    padding: 10px;
+    text-align: left;
+    font-weight: bold;
+}
+
+/* Body cells */
+.job-table tbody td {
+    padding: 10px;
+    color: #333;
+}
+
+/* Alternate row color */
+.job-table tbody tr:nth-child(even) {
+    background-color: #f5f7fa;
+}
+
+.job-table tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+/* Hover effect */
+.job-table tbody tr:hover {
+    background-color: #e3f2fd;
+}
+
+/* Status text
+.status-Applied {
+    color: #1976d2;
+    font-weight: 600;
+}
+
+.status-Interview {
+    color: #f57c00;
+    font-weight: 600;
+}
+
+.status-Rejected {
+    color: #d32f2f;
+    font-weight: 600;
+} */
+
+/* Action buttons */
+.job-table button {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-edit {
+    background-color: #2a6fdb;
+    color: #fff;
+}
+
+.btn-delete {
+    background-color: #e53935;
+    color: #fff;
+}
+
+
+/* Target icons inside the last table cell */
+table td i {
+    cursor: pointer; 
+    font-size: 16px; 
+    color: #107bd2; 
+    transition: color 0.3s; 
+}
+
+/* Add space between icons */
+table td i + i {
+    margin-left: 10px; 
+}
+
+/* Optional: change color on hover */
+table td i:hover {
+    color: #151616; 
+}
+
+
+.section-title {
+    margin: 20px 0 10px;
+    font-weight: 600;
+}
+
+.card-container {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.interview-card {
+    background: #ffffff;
+    border-left: 5px solid #f59e0b;
+    padding: 15px;
+    width: 260px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.interview-card h4 {
+    margin: 0 0 6px;
+}
+
+.interview-card p {
+    margin: 4px 0;
+    color: #555;
+}
+
+
+.empty-interview {
+    width: 80%;
+    background: #fefeff;
+    border-radius: 12px;
+    padding: 40px 20px;
+    text-align: center;
+    color: #555;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+.empty-interview i {
+    font-size: 42px;
+    color: #94a3b8;
+    margin-bottom: 12px;
+}
+
+.empty-interview h4 {
+    margin: 10px 0 5px;
+    font-size: 18px;
+    color: #0f172a;
+}
+
+.empty-interview p {
+    font-size: 14px;
+    color: #64748b;
+}

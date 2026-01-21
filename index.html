@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job-Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <p> Job Application - Tracker</p> 
+    <div class="right-header">
+        <div class="profile">
+            <img src="images\profile.jpg" alt="Sangari" class="profile-img">
+            <span class="profile-name">Sangari</span>
+        </div>
+    </div>
+    </div>
+    
+    <div class="main-card">
+        <select class="selstatus">
+            <option>All Status</option>            
+            <option>Applied</option>
+            <option>Interviews</option>
+            <option>Rejected</option>
+        </select>
+
+    <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" class="search-bar" placeholder="Search by Company or Role...">
+    </div>
+
+    <button class="add-btn" id="BtnAdd">
+        <i class="fa-solid fa-plus"></i> Add
+    </button>
+</div>
+
+<h3 class="section-title">Upcoming Interviews</h3>
+
+<div id="interviewCards" class="card-container">
+     Cards will be injected here 
+</div>
+
+
+
+<table class="job-table">
+    <thead>
+        <tr>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Salary</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="jobTableBody">
+    </tbody>
+</table>
+
+
+<!-- Popup Modal -->
+<div class="modal" id="companyModal">
+    <div class="modal-card">
+        <h3>Add Company</h3>
+
+        <input type="text" id="companyName" placeholder="Company Name">
+        <input type="text" id="roleName" placeholder="Role Name">
+
+        <select id="status">
+            <option value="" disabled selected>-- Select --</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+
+        <input type="text" id="salary" placeholder="Salary Range (eg: 6–8 LPA)">
+
+        <div class="modal-actions">
+            <button class="btn-save" onclick="saveCompany()">Save</button>
+            <button class="btn-cancel" onclick="clearModalInputs()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+
+ <script src="script.js"></script>
+</body>
+</html>
