@@ -3,9 +3,9 @@ var editIndex = -1;
 document.addEventListener("DOMContentLoaded",function(){
     ArrCompanyName = JSON.parse(localStorage.getItem("CompanyDetails")) || [];
     LoadCompanyDetails();
-   document.getElementById("BtnAdd").addEventListener("click", function () {
+    document.getElementById("BtnAdd").addEventListener("click", function () {
       document.getElementById("companyModal").style.display = "flex";
-   });
+   });   
 });
 
 function saveCompany(){
@@ -16,6 +16,11 @@ function saveCompany(){
     var status = document.getElementById("status").value;
 
     var tablebody = document.getElementById("jobTableBody");
+
+    if(CompanyName == ""|| RoleName == "" || salary == "" || status == ""){
+        showPopup("Please fill all required fields");
+        return;
+    }
 
     var data = {
         companyname :CompanyName ,
@@ -28,6 +33,15 @@ function saveCompany(){
         editIndex = -1; 
     } 
     else { 
+        var exists = ArrCompanyName.some(function(item) {
+            return item.companyname.toLowerCase() === CompanyName.toLowerCase() &&
+                   item.rolename.toLowerCase() === RoleName.toLowerCase();
+        });
+
+        if (exists) {
+            showPopup("This company and role already exist!");
+            return;
+        }
         ArrCompanyName.push(data);
     }
     localStorage.setItem("CompanyDetails", JSON.stringify(ArrCompanyName));
@@ -37,16 +51,17 @@ function saveCompany(){
 
 
 
-function LoadCompanyDetails(){
-    var ArrCompanydetails = JSON.parse(localStorage.getItem("CompanyDetails")) || [];
-    if(ArrCompanyName.length > 0){
+function LoadCompanyDetails(FilterDatas){
+    debugger
+    var ArrCompanydetails = FilterDatas || JSON.parse(localStorage.getItem("CompanyDetails")) || [];
+    if(ArrCompanydetails.length > 0){
         var build = "";
-        for(var i=0; i< ArrCompanyName.length; i++){
+        for(var i=0; i< ArrCompanydetails.length; i++){
             build += '<tr>';
-            build += '<td>'+ArrCompanyName[i].companyname+'</td>';
-            build += '<td>'+ArrCompanyName[i].rolename+'</td>';
-            build += '<td>'+ArrCompanyName[i].status+'</td>';
-            build += '<td>'+ArrCompanyName[i].salary+'</td>';
+            build += '<td>'+ArrCompanydetails[i].companyname+'</td>';
+            build += '<td>'+ArrCompanydetails[i].rolename+'</td>';
+            build += '<td>'+ArrCompanydetails[i].status+'</td>';
+            build += '<td>'+ArrCompanydetails[i].salary+'</td>';
             build += '<td>';
             build += '<i class="fas fa-pen" onclick="fnEdit('+ i +')"></i>';
             build += '<i class="fa-solid fa-trash" onclick="fnDelete('+ i +')"></i>';
@@ -86,13 +101,14 @@ function fnDelete(index){
 }
 
 
-function loadInterviewCards() {
+function loadInterviewCards(FilterDatas) {
     debugger
     var card ="";
     var container = document.getElementById("interviewCards");
     container.innerHTML = "";
+    var FilterCards = FilterDatas || JSON.parse(localStorage.getItem("CompanyDetails")) || [];
 
-    var interviewList = ArrCompanyName.filter(item => item.status === "Interview");
+    var interviewList = FilterCards.filter(item => item.status === "Interview");
 
     if (interviewList.length === 0) {
         card += '<div class="empty-interview">';
@@ -106,12 +122,53 @@ function loadInterviewCards() {
             card +='<div class="interview-card">';
             card +='<h4>'+item.companyname +'</h4>';
             card +='<p><strong>Role:</strong> '+item.rolename +'</p>';
-            card +='<p><strong>Salary:</strong> '+item.salary +'</p>';
             card +='<p><strong>Status:</strong> '+item.status +'</p>';
             card +='</div>';          
         });
     }
-
     container.innerHTML = card;
+}
 
+
+function filterJobs() {
+    debugger
+    var SearchValue = document.getElementById("Btnsearch").value.toLowerCase().trim();
+    var jobs = JSON.parse(localStorage.getItem("CompanyDetails")) || [];
+    var status = document.getElementById("btnstatus").value;
+    var filterjobdetails = jobs.filter(job =>  {
+        var statusMatch = status === "All"|| job.status.toLowerCase().trim() === status.toLowerCase().trim();
+        var searchMatch =  SearchValue === "" || job.companyname.toLowerCase().includes(SearchValue) ||
+        job.rolename.toLowerCase().includes(SearchValue)
+          
+        return  statusMatch && searchMatch;
+});
+
+
+    LoadCompanyDetails(filterjobdetails);
+    loadInterviewCards(filterjobdetails);
+}
+
+
+function onChangeSearch(){
+  debugger
+    document.getElementById("Btnsearch").addEventListener("keyup", function () {
+        document.getElementById("btnstatus").value = "All";         
+    });
+     // Status change event
+    document.getElementById("btnstatus").addEventListener("change", function () {
+        document.getElementById("Btnsearch").value = ''; 
+    }); 
+   filterJobs() ;
+}
+
+
+
+function showPopup(message) {
+    document.getElementById("popupMessage").innerText = message;
+    document.getElementById("alertPopup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("alertPopup").style.display = "none";
+    document.getElementById("companyModal").style.display = "flex";
 }
