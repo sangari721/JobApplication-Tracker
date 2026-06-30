@@ -1,12 +1,51 @@
 var ArrCompanyName = [];
 var editIndex = -1;
 document.addEventListener("DOMContentLoaded",function(){
+    loadDemoData(); // load demo data only when localStorage is empty
     ArrCompanyName = JSON.parse(localStorage.getItem("CompanyDetails")) || [];
     LoadCompanyDetails();
     document.getElementById("BtnAdd").addEventListener("click", function () {
       document.getElementById("companyModal").style.display = "flex";
    });   
 });
+
+
+function loadDemoData() {   // load demo data only when localStorage is empty
+    var savedData = JSON.parse(localStorage.getItem("CompanyDetails"));
+
+    if (!savedData || savedData.length === 0) {
+
+        ArrCompanyName = [
+            {
+                companyname: "Zoho",
+                rolename: "Frontend Developer",
+                salary: "8 LPA",
+                status: "Applied"
+            },
+            {
+                companyname: "TCS",
+                rolename: "React Developer",
+                salary: "6 LPA",
+                status: "Interview"
+            },
+            {
+                companyname: "Infosys",
+                rolename: "SQL Developer",
+                salary: "5.5 LPA",
+                status: "Rejected"
+            },
+            {
+                companyname: "CTS",
+                rolename: "Web Developer",
+                salary: "4LPA",
+                status: "Applied"
+            }
+        ];
+
+        localStorage.setItem("CompanyDetails", JSON.stringify(ArrCompanyName));
+    }
+}
+
 
 function saveCompany(){
     debugger
@@ -48,8 +87,6 @@ function saveCompany(){
     LoadCompanyDetails();
     clearModalInputs();
 }
-
-
 
 function LoadCompanyDetails(FilterDatas){
     debugger
